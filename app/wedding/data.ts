@@ -91,6 +91,17 @@ export const WEDDING_DATA = {
     bgmTitle: "Official HIGE DANdism — I LOVE...",
   },
 
-  // Isi jika ingin menampilkan amplop digital (Amplop Digital / QRIS)
-  giftAccounts: [] as GiftAccount[],
+  // Amplop Digital
+  giftAccounts: [
+    {
+      bank: "Bank Mandiri",
+      accountNumber: "1660004868550",
+      accountName: "Yuditia",
+    },
+    {
+      bank: "Bank BCA",
+      accountNumber: "6871978261",
+      accountName: "",
+    },
+  ] satisfies GiftAccount[],
 };

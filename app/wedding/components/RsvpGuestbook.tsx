@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, Heart, MessageCircleHeart, Send, Users } from "lucide-react";
+import { Check, Copy, Gift, Heart, MessageCircleHeart, Send, Users } from "lucide-react";
 import { WEDDING_DATA } from "../data";
 
 interface WishEntry {
@@ -242,31 +242,38 @@ export default function RsvpGuestbook({
         </div>
       )}
 
-      {/* Optional Digital Envelope (renders when configured in data.ts) */}
+      {/* Digital Envelope */}
       {WEDDING_DATA.giftAccounts.length > 0 && (
         <div className="manga-panel p-5 bg-white">
-          <h3 className="font-manga italic text-xl uppercase tracking-wide mb-3">
-            Wedding Gift / Amplop Digital
-          </h3>
+          <div className="flex items-center gap-2 mb-3">
+            <Gift className="w-5 h-5 text-[#E94E89]" />
+            <h3 className="font-manga italic text-xl uppercase tracking-wide">
+              Wedding Gift / Amplop Digital
+            </h3>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {WEDDING_DATA.giftAccounts.map((acc) => (
               <div
                 key={acc.accountNumber}
-                className="border-2 border-zinc-900 p-3.5 bg-[#FFFDF9] flex items-center justify-between gap-3"
+                className="border-2 border-zinc-900 p-3.5 bg-[#FFFDF9] flex items-center justify-between gap-3 shadow-[3px_3px_0px_0px_#18181b]"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs font-bold uppercase text-[#E94E89]">
                     {acc.bank}
                   </div>
-                  <div className="font-mono font-bold text-sm text-zinc-900">
+                  <div className="font-mono font-bold text-sm sm:text-base text-zinc-900 select-all">
                     {acc.accountNumber}
                   </div>
-                  <div className="text-xs text-zinc-600">{acc.accountName}</div>
+                  {acc.accountName && (
+                    <div className="text-xs text-zinc-600">
+                      a.n. {acc.accountName}
+                    </div>
+                  )}
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopyAccount(acc.accountNumber)}
-                  className="border-2 border-zinc-900 bg-white px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 hover:bg-[#FFF1F6]"
+                  className="border-2 border-zinc-900 bg-white hover:bg-[#FFF1F6] px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer shadow-[2px_2px_0px_0px_#18181b] active:translate-y-0.5 active:shadow-none transition-all"
                 >
                   {copiedAccount === acc.accountNumber ? (
                     <>
