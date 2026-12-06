@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Noto+Serif+JP:wght@500;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+.wedding-root {
+  --font-wedding-sans: "Plus Jakarta Sans";
+  --font-wedding-manga: "Oswald";
+  --font-wedding-script: "Great Vibes";
+  --font-wedding-arabic: "Amiri";
+  --font-wedding-jp: "Noto Serif JP";
+  --wedding-ink: #18181b;
+  --wedding-paper: #fffdf9;
+  --wedding-blush: #fff1f6;
+  --wedding-pink: #e94e89;
+  --wedding-pink-deep: #be185d;
+  --wedding-pink-soft: #fbcfe8;
+  font-family: var(--font-wedding-sans), system-ui, sans-serif;
+  background-color: var(--wedding-paper);
+  color: var(--wedding-ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.font-manga {
+  font-family: var(--font-wedding-manga), system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-wedding-script), cursive;
+}
+
+.font-arabic {
+  font-family: var(--font-wedding-arabic), serif;
+}
+
+.font-jp {
+  font-family: var(--font-wedding-jp), serif;
+}
+
+/* Manga halftone screentone */
+.manga-halftone {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1.35px, transparent 1.35px);
+  background-size: 10px 10px;
+}
+
+.manga-halftone-pink {
+  background-image: radial-gradient(rgba(233, 78, 137, 0.18) 1.4px, transparent 1.4px);
+  background-size: 12px 12px;
+}
+
+/* Manga page double border frame */
+.manga-page-frame {
+  border: 3px solid var(--wedding-ink);
+  box-shadow: 7px 7px 0px 0px var(--wedding-ink);
+  background-color: #ffffff;
+}
+
+.manga-panel {
+  border: 2.5px solid var(--wedding-ink);
+  box-shadow: 4px 4px 0px 0px var(--wedding-ink);
+  background-color: #ffffff;
+}
+
+.manga-chapter-tag {
+  display: inline-block;
+  background-color: var(--wedding-ink);
+  color: #ffffff;
+  font-family: var(--font-wedding-manga), system-ui, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.85rem;
+  transform: skewX(-10deg);
+}
+
+.manga-chapter-tag > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.manga-sfx {
+  font-family: var(--font-wedding-manga), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--wedding-pink);
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 1.5px var(--wedding-ink);
+  text-shadow: 2px 2px 0px var(--wedding-ink);
+}
+
+.manga-speech-bubble {
+  position: relative;
+  background-color: #ffffff;
+  border: 2.5px solid var(--wedding-ink);
+  box-shadow: 4px 4px 0px 0px var(--wedding-ink);
+}
+
+/* Falling sakura animation */
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(60px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal {
+  position: fixed;
+  top: -10vh;
+  pointer-events: none;
+  z-index: 30;
+  animation-name: sakuraFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes chibiWalkBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.chibi-walk-bob {
+  animation: chibiWalkBob 1.3s ease-in-out infinite;
+}

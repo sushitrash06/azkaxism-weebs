@@ -1,0 +1,126 @@
+export interface WeddingGuest {
+  /** Nilai setelah `to=` pada URL, contoh: "mohamad-denis-juliansyah" -> /wedding/to=mohamad-denis-juliansyah */
+  slug: string;
+  /** Alias slug opsional agar URL panjang/pendek sama-sama valid */
+  aliases?: string[];
+  /** Nama lengkap yang ditampilkan pada kartu "Kepada Yth." */
+  displayName: string;
+  /** Batas maksimal jumlah orang untuk RSVP (default: 2) */
+  maxGuests?: number;
+}
+
+/**
+ * Daftar tamu undangan yang diizinkan mengakses /wedding/to={slug}.
+ * Nama yang tidak ada di daftar ini akan diarahkan ke halaman 404.
+ */
+export const GUEST_LIST: WeddingGuest[] = [
+  { slug: "mohamad-denis-juliansyah", displayName: "Mohamad Denis Juliansyah" }, // JM
+  { slug: "alben-ricardo-hutabarat", displayName: "Alben Ricardo Hutabarat" }, // JM
+  { slug: "pandu-wicaksono", displayName: "Pandu Wicaksono" }, // JM
+  { slug: "hendra-yuriswanto", displayName: "Hendra Yuriswanto" }, // MANAGER MII
+  { slug: "yuli-nurhayati", displayName: "Yuli Nurhayati" }, // JM
+  { slug: "dara-rahmadani", displayName: "Dara Rahmadani" }, // JM
+  { slug: "tasya-khaerani", displayName: "Tasya Khaerani" },
+  { slug: "novita-indah-pitaloka", displayName: "Novita Indah Pitaloka" },
+  { slug: "novi-fitri", displayName: "Novi Fitri" },
+  { slug: "nanang-aditya", displayName: "Nanang Aditya" },
+  { slug: "dimas-ramadhan", displayName: "Dimas Ramadhan" },
+  { slug: "rosalina", displayName: "Rosalina" },
+  { slug: "romatua", displayName: "Romatua" },
+  { slug: "sri-rezeki-anita", displayName: "Sri Rezeki Anita" },
+  {
+    slug: "m-farras-aditya-perdana-antoro",
+    displayName: "M. Farras Aditya Perdana Antoro",
+  },
+  { slug: "afiatari-larasati", displayName: "Afiatari Larasati" },
+  { slug: "ryan-hidayat", displayName: "Ryan Hidayat" },
+  { slug: "umar-faiz-ubaidilah", displayName: "Umar Faiz Ubaidilah" },
+  { slug: "irgi-abdul-muqsit", displayName: "Irgi Abdul Muqsit" },
+  { slug: "rohmat", displayName: "Rohmat" },
+  { slug: "triandini-nurislamiaty", displayName: "Triandini Nurislamiaty" },
+  { slug: "radifan-nur-arfan", displayName: "Radifan Nur Arfan" },
+  { slug: "m-rifki-ananda", displayName: "M. Rifki Ananda" },
+  { slug: "jihan-nabilah", displayName: "Jihan Nabilah" },
+  { slug: "fadira-akmal", displayName: "Fadira Akmal" },
+  { slug: "riandy-candra-winahyu", displayName: "Riandy Candra Winahyu" },
+  { slug: "rizky-fauzi-latif", displayName: "Rizky Fauzi Latif" },
+  { slug: "gamal-abdul-aziz", displayName: "Gamal Abdul Aziz" },
+  { slug: "wahyu-fajar-wicaksono", displayName: "Wahyu Fajar Wicaksono" },
+  { slug: "dwi-ponco-utomo", displayName: "Dwi Ponco Utomo" },
+  { slug: "muhammad-julian-saputra", displayName: "Muhammad Julian Saputra" },
+  { slug: "salwa-ghaliyah", displayName: "Salwa Ghaliyah" },
+  { slug: "febryan-hernanda", displayName: "Febryan Hernanda" },
+  { slug: "ibnu-qaribtullah", displayName: "Ibnu Qaribtullah" },
+  { slug: "hansa-gassani", displayName: "Hansa Gassani" },
+  { slug: "davi-addin", displayName: "Davi Addin" },
+  { slug: "kiki-adriani", displayName: "Kiki Adriani" },
+  { slug: "meilani", displayName: "Meilani" },
+  { slug: "shinjiriki", displayName: "Shinjiriki" },
+  { slug: "hawa-amalia", displayName: "Hawa Amalia" },
+  { slug: "anita-tri-cahyani", displayName: "Anita Tri Cahyani" },
+  { slug: "recka-ananda", displayName: "Recka Ananda" },
+  { slug: "muhammad-enzo", displayName: "Muhammad Enzo" },
+  { slug: "floretta-novianty", displayName: "Floretta Novianty" },
+  { slug: "kurnia-hakiki", displayName: "Kurnia Hakiki" },
+  { slug: "asih-rahma-dianti", displayName: "Asih Rahma Dianti" },
+  { slug: "panji-haryadi", displayName: "Panji Haryadi" },
+  { slug: "miya-yulia", displayName: "Miya Yulia" },
+  { slug: "fajar-lubis", displayName: "Fajar Lubis" },
+  { slug: "martandy-chen", displayName: "Martandy Chen" },
+  { slug: "hendra-gunawan", displayName: "Hendra Gunawan" },
+  { slug: "chintya-chandra", displayName: "Chintya Chandra" },
+  { slug: "arfan-dwi-sukmajaya", displayName: "Arfan Dwi Sukmajaya" },
+  { slug: "ahmad-syahwasyah", displayName: "Ahmad Syahwasyah" },
+  { slug: "hayati-qurotun-uyun", displayName: "Hayati Qurotun Uyun" },
+  { slug: "finna-yenny-harfayola", displayName: "Finna Yenny Harfayola" },
+  {
+    slug: "team-design-planning-tjs",
+    displayName: "Team Design & Planning TJS",
+  },
+  {
+    slug: "rini-indrawati-sukasdewo",
+    aliases: ["ar-ir-rini-indrawati-sukasdewo-iai-mba"],
+    displayName: "AR.Ir Rini Indrawati Sukasdewo, IAI, MBA",
+  },
+  { slug: "vendor-jm", displayName: "Vendor JM" },
+  { slug: "rizky-chandra-purnama", displayName: "Rizky Chandra Purnama" },
+  {
+    slug: "bayu-rismabuana",
+    aliases: ["ar-bayu-rismabuana-st-iai"],
+    displayName: "Ar. Bayu Rismabuana, ST IAI",
+  },
+  { slug: "rifan-athariq", displayName: "Rifan Athariq" },
+  { slug: "ahmad-riyansyah", displayName: "Ahmad Riyansyah" },
+];
+
+function normalizeKey(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[.&,\s]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function findGuestByPathSegment(rawSegment: string): WeddingGuest | null {
+  let decoded = rawSegment;
+  try {
+    decoded = decodeURIComponent(rawSegment);
+  } catch {
+    return null;
+  }
+
+  const match = /^to=(.+)$/i.exec(decoded.trim());
+  if (!match) return null;
+
+  const target = normalizeKey(match[1]);
+  if (!target) return null;
+
+  return (
+    GUEST_LIST.find(
+      (guest) =>
+        normalizeKey(guest.slug) === target ||
+        guest.aliases?.some((alias) => normalizeKey(alias) === target)
+    ) ?? null
+  );
+}

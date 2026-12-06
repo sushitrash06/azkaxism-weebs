@@ -63,23 +63,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Azka Andya Safira",
-    url: "https://azkaxism.com",
-    jobTitle: "Frontend Engineer",
-    description: "Frontend Engineer with 4+ years of experience in building sleek interfaces and solving complex problems.",
-    sameAs: [
-      "https://linkedin.com/in/azkaxism",
-      "https://github.com/azkaxism",
-    ],
-    workLocation: {
-      "@type": "Place",
-      name: "Bekasi, Jawa Barat, Indonesia",
-    },
-  };
-
   return (
     <html
       lang="en"
@@ -90,11 +73,6 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#FFD21E" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://azkaxism.com" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
       </head>
       <body>{children}</body>
     </html>
