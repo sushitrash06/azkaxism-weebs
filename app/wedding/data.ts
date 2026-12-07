@@ -94,14 +94,14 @@ export const WEDDING_DATA = {
   // Amplop Digital
   giftAccounts: [
     {
+      bank: "Bank BCA",
+      accountNumber: "6871978261",
+      accountName: "Azka Andya Safira",
+    },
+    {
       bank: "Bank Mandiri",
       accountNumber: "1660004868550",
       accountName: "Yuditia",
-    },
-    {
-      bank: "Bank BCA",
-      accountNumber: "6871978261",
-      accountName: "",
     },
   ] satisfies GiftAccount[],
 };
