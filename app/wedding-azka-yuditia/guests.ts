@@ -1,5 +1,5 @@
 export interface WeddingGuest {
-  /** Nilai setelah `to=` pada URL, contoh: "mohamad-denis-juliansyah" -> /wedding/to=mohamad-denis-juliansyah */
+  /** Nilai setelah `to=` pada URL, contoh: "mohamad-denis-juliansyah" -> /wedding-azka-yuditia/to=mohamad-denis-juliansyah */
   slug: string;
   /** Alias slug opsional agar URL panjang/pendek sama-sama valid */
   aliases?: string[];
@@ -10,7 +10,7 @@ export interface WeddingGuest {
 }
 
 /**
- * Daftar tamu undangan yang diizinkan mengakses /wedding/to={slug}.
+ * Daftar tamu undangan yang diizinkan mengakses /wedding-azka-yuditia/to={slug}.
  * Nama yang tidak ada di daftar ini akan diarahkan ke halaman 404.
  */
 export const GUEST_LIST: WeddingGuest[] = [

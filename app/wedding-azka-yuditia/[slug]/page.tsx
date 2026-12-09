@@ -30,7 +30,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: "id_ID",
-      url: `https://azkaxism.com/wedding/${slug}`,
+      url: `https://azkaxism.com/wedding-azka-yuditia/${slug}`,
       siteName: "Azka & Yuditia Wedding — Vol. 1",
       title: `Azka & Yuditia — Undangan untuk ${guest.displayName}`,
       description:
@@ -43,6 +43,9 @@ export async function generateMetadata({
           alt: "Azka & Yuditia Wedding — Vol. 1: Wedding Ceremony",
         },
       ],
+    },
+    alternates: {
+      canonical: `https://azkaxism.com/wedding-azka-yuditia/${slug}`,
     },
   };
 }

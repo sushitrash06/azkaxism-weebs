@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://azkaxism.com/wedding",
+    url: "https://azkaxism.com/wedding-azka-yuditia",
     siteName: "Azka & Yuditia Wedding — Vol. 1",
     title: "Azka & Yuditia — The Day Our Story Become Forever",
     description:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: ["/wedding/cover-sakura.jpg"],
   },
   alternates: {
-    canonical: "https://azkaxism.com/wedding",
+    canonical: "https://azkaxism.com/wedding-azka-yuditia",
   },
 };
 

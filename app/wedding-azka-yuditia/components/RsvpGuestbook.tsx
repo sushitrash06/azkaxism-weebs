@@ -23,21 +23,9 @@ import {
   type AttendanceStatus,
   type WeddingRsvpItem,
   type WeddingRsvpMeta,
-  type WeddingRsvpSummary,
 } from "../rsvp-api";
 
 const PAGE_LIMIT = 10;
-
-const PRESET_GIFS = [
-  {
-    label: "Cheers & Celebrate",
-    url: "https://media.giphy.com/media/3oz8xAFtqoOUUrsh7W/giphy.gif",
-  },
-  {
-    label: "Chibi Azka & Yuditia",
-    url: "https://azkaxism.com/wedding/chibi-run.gif",
-  },
-];
 
 const GIPHY_API_KEY = process.env.NEXT_PUBLIC_GIPHY_API_KEY || "";
 
@@ -123,22 +111,14 @@ function GifAttachment({ src }: { src: string }) {
 
 export default function RsvpGuestbook({
   initialGuestName,
-  maxGuests = 2,
 }: {
   initialGuestName: string;
   maxGuests?: number;
 }) {
-  const guestOptions = Array.from(
-    { length: Math.max(1, maxGuests) },
-    (_, i) => i + 1
-  );
-
   // Form states
   const [fullName, setFullName] = useState(
     initialGuestName !== "Bapak/Ibu/Saudara/i" ? initialGuestName : ""
   );
-  const [attendance, setAttendance] = useState<AttendanceStatus>("HADIR");
-  const [guestCount, setGuestCount] = useState<number>(1);
   const [message, setMessage] = useState("");
   const [gifOpen, setGifOpen] = useState(false);
   const [gifUrlInput, setGifUrlInput] = useState("");
@@ -162,16 +142,6 @@ export default function RsvpGuestbook({
     limit: PAGE_LIMIT,
     totalPages: 1,
   });
-  const [summary, setSummary] = useState<WeddingRsvpSummary>({
-    totalRsvp: 0,
-    totalHadir: 0,
-    totalTidakHadir: 0,
-    totalRagu: 0,
-    totalTamuHadir: 0,
-  });
-  const [filterAttendance, setFilterAttendance] = useState<
-    "ALL" | AttendanceStatus
-  >("ALL");
   const [searchInput, setSearchInput] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [loadingList, setLoadingList] = useState(true);
@@ -184,12 +154,10 @@ export default function RsvpGuestbook({
     async ({
       page,
       append,
-      attendanceFilter,
       search,
     }: {
       page: number;
       append: boolean;
-      attendanceFilter: "ALL" | AttendanceStatus;
       search: string;
     }) => {
       if (append) {
@@ -203,14 +171,11 @@ export default function RsvpGuestbook({
         const res = await fetchWeddingRsvps({
           page,
           limit: PAGE_LIMIT,
-          attendance:
-            attendanceFilter === "ALL" ? undefined : attendanceFilter,
           search: search || undefined,
         });
 
         setWishes((prev) => (append ? [...prev, ...res.data] : res.data));
         setMeta(res.meta);
-        setSummary(res.summary);
       } catch (err) {
         setListError(
           err instanceof Error ? err.message : "Gagal memuat daftar ucapan."
@@ -227,19 +192,9 @@ export default function RsvpGuestbook({
     loadRsvps({
       page: 1,
       append: false,
-      attendanceFilter: filterAttendance,
       search: appliedSearch,
     });
-  }, [filterAttendance, appliedSearch, loadRsvps]);
-
-  const handleAttendanceChange = (nextStatus: AttendanceStatus) => {
-    setAttendance(nextStatus);
-    if (nextStatus === "TIDAK_HADIR") {
-      setGuestCount(0);
-    } else if (guestCount === 0) {
-      setGuestCount(1);
-    }
-  };
+  }, [appliedSearch, loadRsvps]);
 
   const handleApplyGifUrl = (url: string) => {
     const trimmed = url.trim();
@@ -339,14 +294,15 @@ export default function RsvpGuestbook({
       }
     }
 
-    const finalGuestCount = attendance === "TIDAK_HADIR" ? 0 : guestCount;
+    const defaultAttendance: AttendanceStatus = "HADIR";
+    const defaultGuestCount = 1;
 
     setSubmitting(true);
     try {
       await createWeddingRsvp({
         fullName: trimmedName,
-        attendance,
-        guestCount: finalGuestCount,
+        attendance: defaultAttendance,
+        guestCount: defaultGuestCount,
         ...(trimmedMessage ? { message: trimmedMessage } : {}),
         ...(pendingGif ? { gifUrl: pendingGif } : {}),
       });
@@ -357,16 +313,13 @@ export default function RsvpGuestbook({
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 4500);
 
-      if (filterAttendance !== "ALL" && filterAttendance !== attendance) {
-        setFilterAttendance("ALL");
-      } else if (appliedSearch) {
+      if (appliedSearch) {
         setSearchInput("");
         setAppliedSearch("");
       } else {
         await loadRsvps({
           page: 1,
           append: false,
-          attendanceFilter: filterAttendance,
           search: appliedSearch,
         });
       }
@@ -406,74 +359,23 @@ export default function RsvpGuestbook({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label
-                htmlFor="rsvp-name"
-                className="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-800"
-              >
-                Nama Lengkap
-              </label>
-              <input
-                id="rsvp-name"
-                type="text"
-                required
-                maxLength={120}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Tulis nama kamu..."
-                className="w-full border-2 border-zinc-900 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#E94E89]"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label
-                  htmlFor="rsvp-attendance"
-                  className="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-800"
-                >
-                  Kehadiran
-                </label>
-                <select
-                  id="rsvp-attendance"
-                  value={attendance}
-                  onChange={(e) =>
-                    handleAttendanceChange(e.target.value as AttendanceStatus)
-                  }
-                  className="w-full border-2 border-zinc-900 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#E94E89]"
-                >
-                  <option value="HADIR">Hadir</option>
-                  <option value="RAGU">Ragu-ragu</option>
-                  <option value="TIDAK_HADIR">Tidak Hadir</option>
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="rsvp-guests"
-                  className="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-800"
-                >
-                  Tamu
-                </label>
-                <select
-                  id="rsvp-guests"
-                  value={attendance === "TIDAK_HADIR" ? 0 : guestCount}
-                  disabled={attendance === "TIDAK_HADIR"}
-                  onChange={(e) => setGuestCount(Number(e.target.value))}
-                  className="w-full border-2 border-zinc-900 bg-white px-2.5 py-2 text-sm disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#E94E89]"
-                >
-                  {attendance === "TIDAK_HADIR" ? (
-                    <option value={0}>0 Orang</option>
-                  ) : (
-                    guestOptions.map((count) => (
-                      <option key={count} value={count}>
-                        {count} Orang
-                      </option>
-                    ))
-                  )}
-                </select>
-              </div>
-            </div>
+          <div>
+            <label
+              htmlFor="rsvp-name"
+              className="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-800"
+            >
+              Nama Lengkap
+            </label>
+            <input
+              id="rsvp-name"
+              type="text"
+              required
+              maxLength={120}
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Tulis nama kamu..."
+              className="w-full border-2 border-zinc-900 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#E94E89]"
+            />
           </div>
 
           <div>
@@ -530,40 +432,9 @@ export default function RsvpGuestbook({
 
             {gifOpen && (
               <div className="border-2 border-zinc-900 bg-white p-3.5 space-y-3 shadow-[3px_3px_0px_0px_#18181b]">
-                {/* Preset GIFs */}
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
-                    Pilih GIF Cepat
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {PRESET_GIFS.map((preset) => {
-                      const isActive = selectedGifUrl === preset.url;
-                      return (
-                        <button
-                          key={preset.url}
-                          type="button"
-                          onClick={() => handleApplyGifUrl(preset.url)}
-                          className={`border-2 border-zinc-900 p-1.5 flex items-center gap-2 text-xs font-bold cursor-pointer transition-all ${
-                            isActive
-                              ? "bg-[#FFF1F6] ring-2 ring-[#E94E89]"
-                              : "bg-white hover:bg-zinc-50"
-                          }`}
-                        >
-                          <img
-                            src={preset.url}
-                            alt={preset.label}
-                            className="w-10 h-10 object-cover border border-zinc-300"
-                          />
-                          <span className="pr-1">{preset.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
                 {/* Optional Live GIPHY Search if NEXT_PUBLIC_GIPHY_API_KEY is set */}
                 {GIPHY_API_KEY && (
-                  <div className="space-y-2 pt-1 border-t border-zinc-200">
+                  <div className="space-y-2">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                       Cari GIF di GIPHY
                     </div>
@@ -719,75 +590,11 @@ export default function RsvpGuestbook({
         </form>
       </div>
 
-      {/* Attendance Summary Counters */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        {[
-          {
-            label: "Hadir",
-            value: summary.totalHadir,
-            accent: "bg-emerald-50 text-emerald-900",
-          },
-          {
-            label: "Tamu Hadir",
-            value: summary.totalTamuHadir,
-            accent: "bg-[#FFF1F6] text-[#BE185D]",
-          },
-          {
-            label: "Ragu-ragu",
-            value: summary.totalRagu,
-            accent: "bg-amber-50 text-amber-900",
-          },
-          {
-            label: "Tidak Hadir",
-            value: summary.totalTidakHadir,
-            accent: "bg-zinc-100 text-zinc-800",
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className={`border-2 border-zinc-900 p-3 text-center shadow-[3px_3px_0px_0px_#18181b] ${stat.accent}`}
-          >
-            <div className="font-manga text-2xl font-bold leading-none">
-              {stat.value}
-            </div>
-            <div className="mt-1 text-[10px] font-bold uppercase tracking-wider">
-              {stat.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Guestbook Filter, Search & Feed */}
+      {/* Guestbook Search & Feed */}
       <div className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#E94E89]" />
-            Buku Tamu ({meta.total})
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { value: "ALL", label: "Semua" },
-                { value: "HADIR", label: "Hadir" },
-                { value: "RAGU", label: "Ragu-ragu" },
-                { value: "TIDAK_HADIR", label: "Tidak Hadir" },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.value}
-                type="button"
-                onClick={() => setFilterAttendance(tab.value)}
-                className={`border-2 border-zinc-900 px-2.5 py-1 text-[11px] font-bold uppercase cursor-pointer transition-colors ${
-                  filterAttendance === tab.value
-                    ? "bg-[#E94E89] text-white"
-                    : "bg-white hover:bg-[#FFF1F6] text-zinc-700"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+        <div className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+          <Users className="w-3.5 h-3.5 text-[#E94E89]" />
+          Buku Tamu ({meta.total})
         </div>
 
         {/* Search bar */}
@@ -840,7 +647,6 @@ export default function RsvpGuestbook({
                 loadRsvps({
                   page: 1,
                   append: false,
-                  attendanceFilter: filterAttendance,
                   search: appliedSearch,
                 })
               }
@@ -859,8 +665,8 @@ export default function RsvpGuestbook({
           </div>
         ) : wishes.length === 0 ? (
           <div className="manga-panel p-6 bg-white text-center text-xs sm:text-sm text-zinc-500">
-            {appliedSearch || filterAttendance !== "ALL"
-              ? "Belum ada ucapan yang cocok dengan filter ini."
+            {appliedSearch
+              ? "Belum ada ucapan yang cocok dengan pencarian ini."
               : "Belum ada ucapan. Jadilah yang pertama mengirim doa restu!"}
           </div>
         ) : (
@@ -911,7 +717,6 @@ export default function RsvpGuestbook({
                     loadRsvps({
                       page: meta.page + 1,
                       append: true,
-                      attendanceFilter: filterAttendance,
                       search: appliedSearch,
                     })
                   }
