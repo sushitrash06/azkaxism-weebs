@@ -96,7 +96,7 @@ export const GUEST_LIST: WeddingGuest[] = [
     displayName: "Ar. Bayu Rismabuana, ST IAI",
   },
   { slug: "rifan-athariq", displayName: "Rifan Athariq" },
-  { slug: "ahmad-riyansyah", displayName: "Ahmad Riyansyah" },
+  { slug: "achmad-riansyah", displayName: "achmad riansyah" },
   { slug: "fathimah-ummu-thoyyibah", displayName: "Fathimah Ummu Thoyyibah" },
   { slug: "aqsha-iqranadya", displayName: "Aqsha Iqranadya" },
   { slug: "uswah-fajriani", displayName: "Uswah Fajriani" },
