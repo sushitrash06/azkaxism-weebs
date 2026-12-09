@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import WeddingInvitation from "../components/WeddingInvitation";
 import { findGuestByPathSegment } from "../guests";
 
 interface WeddingGuestPageProps {
   params: Promise<{ slug: string }>;
+}
+
+async function getRequestOrigin(): Promise<string> {
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const proto = hdrs.get("x-forwarded-proto") || "https";
+  if (host && !host.includes("localhost") && !host.startsWith("127.0.0.1")) {
+    return `${proto}://${host}`;
+  }
+  return "https://azkaxism.com";
 }
 
 export async function generateMetadata({
@@ -20,9 +31,15 @@ export async function generateMetadata({
     };
   }
 
+  const origin = await getRequestOrigin();
+  const pageUrl = `${origin}/wedding-azka-yuditia/${slug}`;
+  const ogImageUrl = `${origin}/wedding/og-wedding.jpg`;
+  const title = "The Wedding of Azka & Yuditia";
+  const description = `Minggu, 27 Desember 2026 • Kepada Yth. ${guest.displayName}`;
+
   return {
-    title: `Azka & Yuditia — Undangan untuk ${guest.displayName}`,
-    description: `Undangan Pernikahan Azka Andya Safira, S.Kom & Yuditia, S.Ars • Minggu, 27 Desember 2026 • Gedung Ardya Loka, Jakarta Timur.`,
+    title: `${title} — ${guest.displayName}`,
+    description,
     robots: {
       index: false,
       follow: false,
@@ -30,22 +47,29 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: "id_ID",
-      url: `https://azkaxism.com/wedding-azka-yuditia/${slug}`,
-      siteName: "Azka & Yuditia Wedding — Vol. 1",
-      title: `Azka & Yuditia — Undangan untuk ${guest.displayName}`,
-      description:
-        "Minggu, 27 Desember 2026 • Gedung Ardya Loka, Halim Perdanakusuma, Jakarta Timur.",
+      url: pageUrl,
+      siteName: new URL(origin).hostname,
+      title,
+      description,
       images: [
         {
-          url: "/wedding/cover-sakura.jpg",
-          width: 1000,
-          height: 1400,
-          alt: "Azka & Yuditia Wedding — Vol. 1: Wedding Ceremony",
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 764,
+          height: 764,
+          type: "image/jpeg",
+          alt: title,
         },
       ],
     },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+      images: [ogImageUrl],
+    },
     alternates: {
-      canonical: `https://azkaxism.com/wedding-azka-yuditia/${slug}`,
+      canonical: pageUrl,
     },
     icons: {
       icon: [{ url: "/wedding/wedding-icon.jpg", type: "image/jpeg" }],

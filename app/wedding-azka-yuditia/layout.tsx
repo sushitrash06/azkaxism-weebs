@@ -17,25 +17,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "https://azkaxism.com/wedding-azka-yuditia",
-    siteName: "Azka & Yuditia Wedding — Vol. 1",
-    title: "Azka & Yuditia — The Day Our Story Become Forever",
-    description:
-      "Minggu, 27 Desember 2026 • Gedung Ardya Loka, Halim Perdanakusuma, Jakarta Timur.",
+    siteName: "azkaxism.com",
+    title: "The Wedding of Azka & Yuditia",
+    description: "Minggu, 27 Desember 2026 • Gedung Ardya Loka, Jakarta Timur",
     images: [
       {
-        url: "/wedding/cover-sakura.jpg",
-        width: 1000,
-        height: 1400,
-        alt: "Azka & Yuditia Wedding — Vol. 1: Wedding Ceremony",
+        url: "/wedding/og-wedding.jpg",
+        width: 764,
+        height: 764,
+        type: "image/jpeg",
+        alt: "The Wedding of Azka & Yuditia",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Azka & Yuditia — The Day Our Story Become Forever",
-    description:
-      "Minggu, 27 Desember 2026 • Gedung Ardya Loka, Halim Perdanakusuma, Jakarta Timur.",
-    images: ["/wedding/cover-sakura.jpg"],
+    card: "summary",
+    title: "The Wedding of Azka & Yuditia",
+    description: "Minggu, 27 Desember 2026 • Gedung Ardya Loka, Jakarta Timur",
+    images: ["/wedding/og-wedding.jpg"],
   },
   alternates: {
     canonical: "https://azkaxism.com/wedding-azka-yuditia",
