@@ -25,9 +25,14 @@ import {
   type WeddingRsvpMeta,
 } from "../rsvp-api";
 
-const PAGE_LIMIT = 10;
+const PAGE_LIMIT = 20;
 
 const GIPHY_API_KEY = process.env.NEXT_PUBLIC_GIPHY_API_KEY || "";
+
+function isHiddenTestWish(item: WeddingRsvpItem): boolean {
+  const normalized = item.fullName.trim().toLowerCase();
+  return normalized === "testing user" || normalized === "testing-user";
+}
 
 function isValidHttpUrl(value: string): boolean {
   try {
@@ -149,6 +154,7 @@ export default function RsvpGuestbook({
   const [listError, setListError] = useState<string | null>(null);
 
   const [copiedAccount, setCopiedAccount] = useState<string | null>(null);
+  const [hiddenCount, setHiddenCount] = useState(0);
 
   const loadRsvps = useCallback(
     async ({
@@ -174,7 +180,13 @@ export default function RsvpGuestbook({
           search: search || undefined,
         });
 
-        setWishes((prev) => (append ? [...prev, ...res.data] : res.data));
+        const visibleData = res.data.filter((item) => !isHiddenTestWish(item));
+        const hiddenInBatch = res.data.length - visibleData.length;
+
+        setWishes((prev) => (append ? [...prev, ...visibleData] : visibleData));
+        setHiddenCount((prev) =>
+          append ? prev + hiddenInBatch : hiddenInBatch
+        );
         setMeta(res.meta);
       } catch (err) {
         setListError(
@@ -594,7 +606,7 @@ export default function RsvpGuestbook({
       <div className="space-y-3">
         <div className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
           <Users className="w-3.5 h-3.5 text-[#E94E89]" />
-          Buku Tamu ({meta.total})
+          Buku Tamu ({Math.max(0, meta.total - hiddenCount)})
         </div>
 
         {/* Search bar */}
