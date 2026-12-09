@@ -70,7 +70,7 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "hendra-gunawan", displayName: "Hendra Gunawan" },
   { slug: "chintya-chandra", displayName: "Chintya Chandra" },
   { slug: "arfan-dwi-sukmajaya", displayName: "Arfan Dwi Sukmajaya" },
-  { slug: "ahmad-syahwasyah", displayName: "Ahmad Syahwasyah" },
+  { slug: "ahmad-shafwansyah", displayName: "Ahmad (Shafwan) Shafwansyah" },
   { slug: "hayati-qurotun-uyun", displayName: "Hayati Qurotun Uyun" },
   { slug: "finna-yenny-harfayola", displayName: "Finna Yenny Harfayola" },
   { slug: "fathimah-ummu-thoyyibah", displayName: "Fathimah Ummu Thoyyibah" },
