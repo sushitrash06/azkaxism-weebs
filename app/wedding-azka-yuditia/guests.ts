@@ -97,8 +97,36 @@ export const GUEST_LIST: WeddingGuest[] = [
   },
   { slug: "rifan-athariq", displayName: "Rifan Athariq" },
   { slug: "ahmad-riyansyah", displayName: "Ahmad Riyansyah" },
+  { slug: "fathimah-ummu-thoyyibah", displayName: "Fathimah Ummu Thoyyibah" },
+  { slug: "aqsha-iqranadya", displayName: "Aqsha Iqranadya" },
+  { slug: "uswah-fajriani", displayName: "Uswah Fajriani" },
+  { slug: "mochammad-abdillah-zidan", displayName: "Mochammad Abdillah Zidan" },
+  {
+    slug: "keluarga-besar-alm-endang-mustopa",
+    displayName: "Keluarga Besar Alm. Endang Mustopa",
+  },
+  {
+    slug: "keluarga-besar-dede-syafrudin",
+    displayName: "Keluarga Besar Dede Syafrudin",
+  },
+  {
+    slug: "keluarga-besar-maman-supratman",
+    displayName: "Keluarga Besar Maman Supratman",
+  },
+  {
+    slug: "keluarga-besar-eddy-sigit",
+    displayName: "Keluarga Besar Eddy Sigit",
+  },
+  {
+    slug: "keluarga-besar-syarif-hidyat",
+    aliases: ["keluarga-besar-syarif-hidayat"],
+    displayName: "Keluarga Besar Syarif Hidyat",
+  },
+  {
+    slug: "keluarga-besar-daddin-mahmudin",
+    displayName: "Keluarga Besar Daddin Mahmudin",
+  },
   { slug: "testing-user", displayName: "Testing User" },
-
 ];
 
 function normalizeKey(value: string): string {
