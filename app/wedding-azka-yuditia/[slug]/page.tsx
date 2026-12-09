@@ -47,6 +47,11 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://azkaxism.com/wedding-azka-yuditia/${slug}`,
     },
+    icons: {
+      icon: [{ url: "/wedding/wedding-icon.jpg", type: "image/jpeg" }],
+      shortcut: "/wedding/wedding-icon.jpg",
+      apple: "/wedding/wedding-icon.jpg",
+    },
   };
 }
 

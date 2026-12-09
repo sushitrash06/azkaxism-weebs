@@ -72,7 +72,7 @@ export const WEDDING_DATA = {
   families: [
     {
       label: "Keluarga Besar",
-      names: "Dedy Suherman & Yati Mahyati",
+      names: "Dedy Suherman S.T & Yati Mahyati",
     },
     {
       label: "Keluarga Besar",

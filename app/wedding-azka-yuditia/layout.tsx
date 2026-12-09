@@ -40,6 +40,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://azkaxism.com/wedding-azka-yuditia",
   },
+  icons: {
+    icon: [{ url: "/wedding/wedding-icon.jpg", type: "image/jpeg" }],
+    shortcut: "/wedding/wedding-icon.jpg",
+    apple: "/wedding/wedding-icon.jpg",
+  },
 };
 
 export const viewport: Viewport = {
