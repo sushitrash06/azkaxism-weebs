@@ -126,6 +126,90 @@ export const GUEST_LIST: WeddingGuest[] = [
     slug: "keluarga-besar-daddin-mahmudin",
     displayName: "Keluarga Besar Daddin Mahmudin",
   },
+  { slug: "nelichan", displayName: "Nelichan" },
+  { slug: "mt-nurul-jannah", displayName: "MT. Nurul Jannah" },
+  {
+    slug: "venny-elisawati",
+    aliases: ["yenny-elisawati"],
+    displayName: "Venny Elisawati",
+  },
+  {
+    slug: "mamiz-santuyy",
+    aliases: ["mami-z-santuyy", "mami-z-santuy"],
+    displayName: "Mami'z Santuyy",
+  },
+  { slug: "mak-caemblaem", displayName: "Mak Caemblaem" },
+  { slug: "kanjeng-purwati", displayName: "Kanjeng Purwati" },
+  { slug: "chichi-riyanti", displayName: "Chichi Riyanti" },
+  { slug: "ibu-chiny", displayName: "Ibu Chiny" },
+  { slug: "ibu-muchny", displayName: "Ibu Muchny" },
+  { slug: "ibu-agnes", displayName: "Ibu Agnes" },
+  { slug: "ibu-tati", displayName: "Ibu Tati" },
+  { slug: "ibu-susan", displayName: "Ibu Susan" },
+  {
+    slug: "ibu-inggrid",
+    aliases: ["ibu-ingrid"],
+    displayName: "Ibu Inggrid",
+  },
+  {
+    slug: "ibu-syarifah-suami",
+    aliases: ["ibu-syarifah"],
+    displayName: "Ibu Syarifah & Suami",
+  },
+  {
+    slug: "keluarga-besar-bi-hj-memey",
+    displayName: "Keluarga Besar Bi Hj. Memey",
+  },
+  {
+    slug: "keluarga-besar-uwa-okoy-cikalong",
+    aliases: [
+      "kel-besar-uwa-okoy-cikalong",
+      "keluarga-besar-uwa-okoy-mg-aman-cikalong",
+    ],
+    displayName: "Keluarga Besar Uwa Okoy & Mg Aman (Alm) Cikalong",
+  },
+  {
+    slug: "keluarga-besar-mimih-cibeureum",
+    aliases: ["kel-besar-mimih-cibeureum"],
+    displayName: "Keluarga Besar Mimih Cibeureum",
+  },
+  {
+    slug: "keluarga-besar-mg-enung-murba-cianjur",
+    aliases: ["kel-besar-mg-enung-murba-cianjur"],
+    displayName: "Keluarga Besar Mg Enung Murba Cianjur",
+  },
+  {
+    slug: "keluarga-besar-apih-dody",
+    aliases: ["kel-besar-apih-dody"],
+    displayName: "Keluarga Besar Apih Dody",
+  },
+  {
+    slug: "keluarga-besar-teh-dedah-ciputat",
+    aliases: ["kel-besar-teh-dedah-ciputat"],
+    displayName: "Keluarga Besar Teh Dedah Ciputat",
+  },
+  {
+    slug: "keluarga-besar-teh-ai-warung-kondang",
+    aliases: ["kel-besar-teh-ai-warung-kondang"],
+    displayName: "Keluarga Besar Teh Ai Warung Kondang",
+  },
+  { slug: "keluarga-sanusi", displayName: "Keluarga Sanusi" },
+  { slug: "apih-tatan", displayName: "Apih Tatan" },
+  { slug: "zulkariski-mauladi", displayName: "Zulkariski Mauladi" },
+  { slug: "yassir-nurpatiaguna", displayName: "Yassir Nurpatiaguna" },
+  { slug: "risma-faoziya", displayName: "Risma Faoziya" },
+  { slug: "bapak-choirul", displayName: "Bapak Choirul" },
+  { slug: "bi-hj-memey", displayName: "Bi Hj. Memey" },
+  {
+    slug: "tim-seat-management-laptop",
+    displayName: "Tim Seat Management Laptop",
+  },
+  {
+    slug: "tim-seat-management-printer",
+    displayName: "Tim Seat Management Printer",
+  },
+  { slug: "tim-data", displayName: "Tim Data" },
+  { slug: "tim-professional-service", displayName: "Tim Professional Service" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
@@ -133,6 +217,7 @@ function normalizeKey(value: string): string {
   return value
     .trim()
     .toLowerCase()
+    .replace(/['’]/g, "")
     .replace(/[.&,\s]+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");

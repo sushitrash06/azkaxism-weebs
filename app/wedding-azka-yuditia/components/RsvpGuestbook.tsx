@@ -65,29 +65,6 @@ function formatCreatedAt(iso: string): string {
   });
 }
 
-function attendanceBadge(status: AttendanceStatus): {
-  label: string;
-  className: string;
-} {
-  switch (status) {
-    case "HADIR":
-      return {
-        label: "Hadir",
-        className: "bg-emerald-100 text-emerald-900",
-      };
-    case "TIDAK_HADIR":
-      return {
-        label: "Tidak Hadir",
-        className: "bg-zinc-100 text-zinc-700",
-      };
-    case "RAGU":
-      return {
-        label: "Ragu-ragu",
-        className: "bg-amber-100 text-amber-900",
-      };
-  }
-}
-
 function GifAttachment({ src }: { src: string }) {
   const [failed, setFailed] = useState(false);
 
@@ -684,40 +661,30 @@ export default function RsvpGuestbook({
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {wishes.map((wish) => {
-                const badge = attendanceBadge(wish.attendance);
-                return (
-                  <div key={wish.id} className="manga-speech-bubble p-4">
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div className="font-bold text-sm text-zinc-900 break-words">
-                        {wish.fullName}
-                      </div>
-                      <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 border border-zinc-900 shrink-0 ${badge.className}`}
-                      >
-                        {badge.label}
-                      </span>
-                    </div>
-
-                    {wish.message && (
-                      <p className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line break-words">
-                        “{wish.message}”
-                      </p>
-                    )}
-
-                    {wish.gifUrl && <GifAttachment src={wish.gifUrl} />}
-
-                    <div className="mt-2.5 text-[10px] text-zinc-400 font-medium flex items-center justify-between gap-2">
-                      <span>{formatCreatedAt(wish.createdAt)}</span>
-                      {wish.attendance === "HADIR" && wish.guestCount > 0 && (
-                        <span className="font-bold text-zinc-600">
-                          {wish.guestCount} Orang
-                        </span>
-                      )}
-                    </div>
+              {wishes.map((wish) => (
+                <div key={wish.id} className="manga-speech-bubble p-4">
+                  <div className="font-bold text-sm text-zinc-900 break-words mb-1.5">
+                    {wish.fullName}
                   </div>
-                );
-              })}
+
+                  {wish.message && (
+                    <p className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line break-words">
+                      “{wish.message}”
+                    </p>
+                  )}
+
+                  {wish.gifUrl && <GifAttachment src={wish.gifUrl} />}
+
+                  <div className="mt-2.5 text-[10px] text-zinc-400 font-medium flex items-center justify-between gap-2">
+                    <span>{formatCreatedAt(wish.createdAt)}</span>
+                    {wish.attendance === "HADIR" && wish.guestCount > 0 && (
+                      <span className="font-bold text-zinc-600">
+                        {wish.guestCount} Orang
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {meta.page < meta.totalPages && (
