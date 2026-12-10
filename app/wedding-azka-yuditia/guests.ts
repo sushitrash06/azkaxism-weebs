@@ -210,6 +210,37 @@ export const GUEST_LIST: WeddingGuest[] = [
   },
   { slug: "tim-data", displayName: "Tim Data" },
   { slug: "tim-professional-service", displayName: "Tim Professional Service" },
+  { slug: "nanang-saefulloh", displayName: "Nanang Saefulloh" },
+  { slug: "ihsanudin-ramdhani", displayName: "Ihsanudin Ramdhani" },
+  {
+    slug: "firman-sudrajat",
+    aliases: ["firman-sudrajat-st"],
+    displayName: "Firman Sudrajat ST.",
+  },
+  { slug: "abu-bakar", displayName: "Abu Bakar" },
+  {
+    slug: "nana-subarna",
+    aliases: ["nana-subarna-pakrw", "pak-rw-nana-subarna"],
+    displayName: "Nana Subarna",
+  }, // PakRW
+  {
+    slug: "choirul",
+    aliases: ["choirul-tetangga"],
+    displayName: "Choirul",
+  }, // tetangga
+  { slug: "yunia-aurora", displayName: "Yunia Aurora" },
+  {
+    slug: "sunoto",
+    aliases: ["sunoto-st"],
+    displayName: "Sunoto ST",
+  },
+  { slug: "ratno", displayName: "Ratno" },
+  { slug: "ahmad-rohani", displayName: "Ahmad Rohani" },
+  { slug: "amel", displayName: "Amel" },
+  { slug: "yoanda", displayName: "Yoanda" },
+  { slug: "esti", displayName: "Esti" },
+  { slug: "muhammad-alfa", displayName: "Muhammad Alfa" },
+  { slug: "keluarga-bu-nurul", displayName: "Keluarga Bu Nurul" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
