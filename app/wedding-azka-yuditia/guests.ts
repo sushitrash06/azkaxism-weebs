@@ -1,3 +1,5 @@
+export type GuestSide = "azka" | "yuditia";
+
 export interface WeddingGuest {
   /** Nilai setelah `to=` pada URL, contoh: "mohamad-denis-juliansyah" -> /wedding-azka-yuditia/to=mohamad-denis-juliansyah */
   slug: string;
@@ -5,6 +7,8 @@ export interface WeddingGuest {
   aliases?: string[];
   /** Nama lengkap yang ditampilkan pada kartu "Kepada Yth." */
   displayName: string;
+  /** Tag tamu pihak mempelai untuk membedakan BGM undangan (default: "azka") */
+  side?: GuestSide;
   /** Batas maksimal jumlah orang untuk RSVP (default: 2) */
   maxGuests?: number;
 }

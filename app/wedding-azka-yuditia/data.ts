@@ -91,6 +91,20 @@ export const WEDDING_DATA = {
     bgmTitle: "Official HIGE DANdism — I LOVE...",
   },
 
+  bgmTracks: {
+    azka: {
+      src: "/wedding/Official_Hige_Dandism_Official_dism_-_I_LOVE..._(mp3.pm).mp3",
+      title: "Official HIGE DANdism — I LOVE...",
+      shortLabel: "I LOVE...",
+    },
+    yuditia: {
+      // Ganti src, title, dan shortLabel dengan lagu pilihan Yuditia
+      src: "/wedding/Official_Hige_Dandism_Official_dism_-_I_LOVE..._(mp3.pm).mp3",
+      title: "Official HIGE DANdism — I LOVE...",
+      shortLabel: "I LOVE...",
+    },
+  },
+
   // Amplop Digital
   giftAccounts: [
     {
