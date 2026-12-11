@@ -251,6 +251,18 @@ export const GUEST_LIST: WeddingGuest[] = [
     slug: "keluarga-besar-bapak-mahmud",
     displayName: "Keluarga Besar Bapak Mahmud",
   },
+  {
+    slug: "keluarga-besar-uwa-rukoyah-kang-mamat",
+    displayName: "Keluarga Besar Uwa Rukoyah (Alm) Kang Mamat",
+  },
+  {
+    slug: "keluarga-besar-mang-aman-mimih",
+    displayName: "Keluarga Besar Mang Aman (Alm) Mimih",
+  },
+  {
+    slug: "keluarga-besar-bi-jejeh-aldi",
+    displayName: "Keluarga Besar Bi Jejeh (Alm) Aldi",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
