@@ -247,6 +247,10 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "keluarga-bu-nurul", displayName: "Keluarga Bu Nurul" },
   { slug: "listia-kusuma", displayName: "Listia Kusuma" },
   { slug: "hj-manta-tarya", displayName: "Hj. Manta Tarya" },
+  {
+    slug: "keluarga-besar-bapak-mahmud",
+    displayName: "Keluarga Besar Bapak Mahmud",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
