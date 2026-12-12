@@ -263,6 +263,7 @@ export const GUEST_LIST: WeddingGuest[] = [
     slug: "keluarga-besar-bi-jejeh-aldi",
     displayName: "Keluarga Besar Bi Jejeh (Alm) Aldi",
   },
+  { slug: "makmun-ahmad", displayName: "Makmun Ahmad" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
