@@ -273,6 +273,14 @@ export const GUEST_LIST: WeddingGuest[] = [
     aliases: ["ibu-ria-syarifah"],
     displayName: "Ibu Ria Syarifah & Suami",
   },
+  {
+    slug: "floretta-novianty-partner",
+    displayName: "Floretta Novianty & Partner",
+  },
+  {
+    slug: "kurnia-hakiki-suami",
+    displayName: "Kurnia Hakiki & Suami",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
