@@ -266,6 +266,13 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "makmun-ahmad", displayName: "Makmun Ahmad" },
   { slug: "ummy-elisawati", displayName: "Ummy Elisawati" },
   { slug: "ilham-muhammad", displayName: "Ilham Muhammad" },
+  { slug: "ibu-ginny-roostiati", displayName: "Ibu Ginny Roostiati" },
+  { slug: "ibu-mughni", displayName: "Ibu Mughni" },
+  {
+    slug: "ibu-ria-syarifah-suami",
+    aliases: ["ibu-ria-syarifah"],
+    displayName: "Ibu Ria Syarifah & Suami",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
