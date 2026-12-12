@@ -265,6 +265,7 @@ export const GUEST_LIST: WeddingGuest[] = [
   },
   { slug: "makmun-ahmad", displayName: "Makmun Ahmad" },
   { slug: "ummy-elisawati", displayName: "Ummy Elisawati" },
+  { slug: "ilham-muhammad", displayName: "Ilham Muhammad" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
