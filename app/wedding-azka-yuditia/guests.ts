@@ -54,7 +54,11 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "hansa-gassani", displayName: "Hansa Gassani" },
   { slug: "davi-addin", displayName: "Davi Addin" },
   { slug: "kiki-adriani", displayName: "Kiki Adriani" },
-  { slug: "meilani", displayName: "Meilani" },
+  {
+    slug: "meilian-dan-suami",
+    aliases: ["meilani"],
+    displayName: "Meilian dan Suami",
+  },
   { slug: "shinjiriki", displayName: "Shinjiriki" },
   { slug: "hawa-amalia", displayName: "Hawa Amalia" },
   { slug: "anita-tri-cahyani", displayName: "Anita Tri Cahyani" },
