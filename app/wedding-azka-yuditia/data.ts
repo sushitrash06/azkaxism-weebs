@@ -87,22 +87,9 @@ export const WEDDING_DATA = {
     heartFrame: "/wedding/heart-frame.jpg",
     standingCouple: "/wedding/standing-couple.jpg",
     hugHearts: "/wedding/hug-hearts.jpg",
-    bgm: "/wedding/Official_Hige_Dandism_Official_dism_-_I_LOVE..._(mp3.pm).mp3",
-    bgmTitle: "Official HIGE DANdism — I LOVE...",
-  },
-
-  bgmTracks: {
-    azka: {
-      src: "/wedding/Official_Hige_Dandism_Official_dism_-_I_LOVE..._(mp3.pm).mp3",
-      title: "Official HIGE DANdism — I LOVE...",
-      shortLabel: "I LOVE...",
-    },
-    yuditia: {
-      // Ganti src, title, dan shortLabel dengan lagu pilihan Yuditia
-      src: "/wedding/Official_Hige_Dandism_Official_dism_-_I_LOVE..._(mp3.pm).mp3",
-      title: "Official HIGE DANdism — I LOVE...",
-      shortLabel: "I LOVE...",
-    },
+    bgm: "/wedding/-_Sparkle_Your_Name_(mp3.pm)%20(1).mp3",
+    bgmTitle: "Sparkle — Your Name",
+    bgmShortLabel: "Sparkle",
   },
 
   // Amplop Digital

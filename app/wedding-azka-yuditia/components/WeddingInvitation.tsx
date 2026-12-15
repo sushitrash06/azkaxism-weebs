@@ -16,7 +16,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { WEDDING_DATA } from "../data";
-import type { GuestSide } from "../guests";
 import MangaCoverGate from "./MangaCoverGate";
 import SakuraRain from "./SakuraRain";
 import CountdownCalendar from "./CountdownCalendar";
@@ -33,7 +32,6 @@ const VenueRouteMap = dynamic(() => import("./VenueRouteMap"), {
 
 interface WeddingInvitationProps {
   guestName: string;
-  guestSide?: GuestSide;
   maxGuests?: number;
 }
 
@@ -65,10 +63,8 @@ const pageVariants = {
 
 export default function WeddingInvitation({
   guestName,
-  guestSide = "azka",
   maxGuests = 2,
 }: WeddingInvitationProps) {
-  const activeBgm = WEDDING_DATA.bgmTracks[guestSide];
   const [isOpen, setIsOpen] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -188,7 +184,7 @@ export default function WeddingInvitation({
       {/* Persistent BGM player mounted across cover & all chapters */}
       <audio
         ref={audioRef}
-        src={activeBgm.src}
+        src={WEDDING_DATA.assets.bgm}
         loop
         preload="auto"
         onPlay={() => setIsBgmPlaying(true)}
@@ -258,8 +254,8 @@ export default function WeddingInvitation({
               onClick={toggleBgm}
               title={
                 isBgmPlaying
-                  ? `Jeda lagu (${activeBgm.title})`
-                  : `Putar lagu (${activeBgm.title})`
+                  ? `Jeda lagu (${WEDDING_DATA.assets.bgmTitle})`
+                  : `Putar lagu (${WEDDING_DATA.assets.bgmTitle})`
               }
               className={`border-2 border-zinc-900 px-2 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 isBgmPlaying
@@ -273,7 +269,7 @@ export default function WeddingInvitation({
                 }`}
               />
               <span className="hidden sm:inline max-w-[100px] truncate">
-                {isBgmPlaying ? activeBgm.shortLabel : "Music"}
+                {isBgmPlaying ? WEDDING_DATA.assets.bgmShortLabel : "Music"}
               </span>
             </button>
           </div>

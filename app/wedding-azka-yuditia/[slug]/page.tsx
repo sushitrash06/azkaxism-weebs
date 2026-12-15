@@ -92,7 +92,6 @@ export default async function WeddingGuestPage({
   return (
     <WeddingInvitation
       guestName={guest.displayName}
-      guestSide={guest.side ?? "azka"}
       maxGuests={guest.maxGuests ?? 2}
     />
   );
