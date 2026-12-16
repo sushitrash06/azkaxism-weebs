@@ -289,6 +289,19 @@ export const GUEST_LIST: WeddingGuest[] = [
     displayName: "Hardika Adhitama Firmansyah",
   },
   { slug: "muhammad-mugni-hadi", displayName: "Muhammad Mugni Hadi" },
+  { slug: "ali-miftah", displayName: "Ali Miftah" },
+  { slug: "fifi", displayName: "Fifi" },
+  { slug: "suciningsih", displayName: "Suciningsih" },
+  { slug: "warto-pambudi", displayName: "Warto Pambudi" },
+  { slug: "munjiah", displayName: "Munjiah" },
+  { slug: "dewanto", displayName: "Dewanto" },
+  { slug: "marhamah", displayName: "Marhamah" },
+  { slug: "amin", displayName: "Amin" },
+  {
+    slug: "sudirah",
+    aliases: ["bude-sudirah", "sudirah-bude"],
+    displayName: "Bude Sudirah",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
