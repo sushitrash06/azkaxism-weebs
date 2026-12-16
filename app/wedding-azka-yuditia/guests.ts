@@ -283,6 +283,12 @@ export const GUEST_LIST: WeddingGuest[] = [
   },
   { slug: "alumni-smp-2-86", displayName: "Alumni SMP 2 86" },
   { slug: "ibu-nurul", displayName: "Ibu Nurul" },
+  { slug: "john-ramadhan", displayName: "John Ramadhan" },
+  {
+    slug: "hardika-adhitama-firmansyah",
+    displayName: "Hardika Adhitama Firmansyah",
+  },
+  { slug: "muhammad-mugni-hadi", displayName: "Muhammad Mugni Hadi" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
