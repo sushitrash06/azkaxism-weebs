@@ -308,7 +308,11 @@ export const GUEST_LIST: WeddingGuest[] = [
     displayName: "H. Anies Rasyid Baswedan, S.E., M.P.P., Ph.D.",
   },
   { slug: "yanggi-yulianto", displayName: "Yanggi Yulianto" },
-  { slug: "taufik-hidayat", displayName: "Taufik Hidayat" },
+  {
+    slug: "hidayat-taufik-akbar",
+    aliases: ["taufik-hidayat"],
+    displayName: "Hidayat Taufik Akbar",
+  },
   { slug: "agiel-gumilang", displayName: "Agiel Gumilang" },
   { slug: "muhammad-chaerul-hafiz", displayName: "Muhammad Chaerul Hafiz dan Istri" },
   { slug: "azman-agung-nugraha", displayName: "Azman Agung Nugraha dan Istri" },
