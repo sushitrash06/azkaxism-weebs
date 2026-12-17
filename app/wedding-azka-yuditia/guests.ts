@@ -307,6 +307,9 @@ export const GUEST_LIST: WeddingGuest[] = [
     aliases: ["h-anies-rasyid-baswedan-se-mpp-phd"],
     displayName: "H. Anies Rasyid Baswedan, S.E., M.P.P., Ph.D.",
   },
+  { slug: "yanggi-yulianto", displayName: "Yanggi Yulianto" },
+  { slug: "taufik-hidayat", displayName: "Taufik Hidayat" },
+  { slug: "agiel-gumilang", displayName: "Agiel Gumilang" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
