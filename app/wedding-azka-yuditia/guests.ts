@@ -317,6 +317,11 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "muhammad-chaerul-hafiz", displayName: "Muhammad Chaerul Hafiz dan Istri" },
   { slug: "azman-agung-nugraha", displayName: "Azman Agung Nugraha dan Istri" },
   { slug: "dhimas-bagus-putranto", displayName: "Dhimas Bagus Putranto" },
+  {
+    slug: "ibnu-paqih",
+    aliases: ["ibnu-paqih-sh-mh", "bapak-ibnu-paqih-sh-mh"],
+    displayName: "Ibnu Pa'qih, S.H., M.H.",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
