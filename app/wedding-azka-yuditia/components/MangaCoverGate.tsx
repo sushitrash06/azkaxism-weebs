@@ -80,7 +80,7 @@ export default function MangaCoverGate({
               <div className="text-[10px] font-bold uppercase tracking-widest text-[#E94E89]">
                 Kepada Yth.
               </div>
-              <div className="font-bold text-sm sm:text-base text-zinc-900 truncate">
+              <div className="font-bold text-sm sm:text-base text-zinc-900 leading-snug line-clamp-2">
                 {guestName}
               </div>
               <div className="text-[11px] text-zinc-500">
