@@ -310,8 +310,8 @@ export const GUEST_LIST: WeddingGuest[] = [
   { slug: "yanggi-yulianto", displayName: "Yanggi Yulianto" },
   { slug: "taufik-hidayat", displayName: "Taufik Hidayat" },
   { slug: "agiel-gumilang", displayName: "Agiel Gumilang" },
-  { slug: "muhammad-chaerul-hafiz", displayName: "Muhammad Chaerul Hafiz" },
-  { slug: "azman-agung-nugraha", displayName: "Azman Agung Nugraha" },
+  { slug: "muhammad-chaerul-hafiz", displayName: "Muhammad Chaerul Hafiz dan Istri" },
+  { slug: "azman-agung-nugraha", displayName: "Azman Agung Nugraha dan Istri" },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
