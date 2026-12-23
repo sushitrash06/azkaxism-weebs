@@ -323,6 +323,16 @@ export const GUEST_LIST: WeddingGuest[] = [
     displayName: "Ibnu Pa'qih, S.H., M.H.",
   },
   { slug: "aviandra-nurdea-putri", displayName: "Aviandra Nurdea Putri" },
+  {
+    slug: "bapak-kusmery",
+    aliases: ["kusmery"],
+    displayName: "Bapak Kusmery",
+  },
+  {
+    slug: "ka-aydrus-keluarga",
+    aliases: ["ka-aydrus", "aydrus"],
+    displayName: "Ka Aydrus & Keluarga",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
