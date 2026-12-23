@@ -333,6 +333,18 @@ export const GUEST_LIST: WeddingGuest[] = [
     aliases: ["ka-aydrus", "aydrus"],
     displayName: "Ka Aydrus & Keluarga",
   },
+  {
+    slug: "dezzine",
+    displayName: "Dezzine dan para partnernya",
+  },
+  {
+    slug: "grup-orang2-senang",
+    displayName: "Orang2 senang dan para partnernya",
+  },
+  {
+    slug: "lele-nabi-sudoku",
+    displayName: "Lele nabi sudoku dan para partnernya",
+  },
   { slug: "testing-user", displayName: "Testing User" },
 ];
 
